@@ -1,6 +1,6 @@
 # Ivan Oralov — Signature
 
-Персональное инженерное портфолио, RU/EN. Версия 0.1.0 — baseline, не публичный релиз.
+Персональное инженерное портфолио, RU/EN. Версия 0.2.0 — дизайн-итерация, не публичный релиз.
 
 ## Локальный запуск
 
@@ -15,6 +15,9 @@ python3 -m http.server 8000
 ## Структура
 
 - index.html — семантическая разметка, двуязычный контент, SVG-иллюстрации.
+- assets/css/fonts.css — локальные @font-face.
+- assets/fonts/ — Manrope и Literata Italic (OFL, лицензии рядом).
+- assets/images/brand/ — фирменная графика.
 - assets/css/tokens.css — темы и базовые шрифтовые переменные.
 - assets/css/site.css — сетка, компоненты, адаптивность.
 - assets/js/site.js — переключение тем и языка, localStorage.
