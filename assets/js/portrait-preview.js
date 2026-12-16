@@ -28,7 +28,7 @@
   }
   function updateSilhouette() {
     figure.style.setProperty('--silhouette-scale', String(Number(scale.value) / 100));
-    figure.style.setProperty('--silhouette-x', ((Number(horizontal.value) - 50) / 2) + '%');
+    figure.style.setProperty('--silhouette-x', ((Number(horizontal.value) - 50) / 5) + '%');
   }
   scale.addEventListener('input', updateSilhouette);
   horizontal.addEventListener('input', updateSilhouette);
