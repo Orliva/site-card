@@ -7,7 +7,7 @@
   const background = document.getElementById('hero-background');
   const backgroundControls = document.getElementById('background-preview-controls');
   const applyBackground = () => {
-    hero.dataset.heroBackground = ['subtle', 'plain', 'gradient', 'mountains'].includes(background.value) ? background.value : 'subtle';
+    hero.dataset.heroBackground = ['subtle', 'plain', 'gradient', 'mountains', 'atmospheric'].includes(background.value) ? background.value : 'atmospheric';
   };
   background.addEventListener('change', applyBackground);
   applyBackground();

@@ -21,3 +21,28 @@
   .hero[data-portrait-layout="framed"][data-hero-background="mountains"]:has(.hero-portrait:not([hidden])) .editorial-mountains[hidden] {width:100%;height:40%;top:10%;right:0;opacity:.19}
   :root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="mountains"]:has(.hero-portrait:not([hidden])) .editorial-mountains[hidden] {opacity:.20}
 }
+
+/* v0.2.7.2 — photographic atmospheric background; retained SVG is a control. */
+#background-preview-controls[hidden] {display:none}
+.hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {
+  inset:10% 24% 24% 17%;
+  background:url('../images/misty-ridges.webp') center / cover no-repeat;
+  opacity:.69;
+  mask-image:radial-gradient(ellipse 76% 65% at 72% 48%,#000 25%,rgba(0,0,0,.8) 44%,transparent 82%);
+  -webkit-mask-image:radial-gradient(ellipse 76% 65% at 72% 48%,#000 25%,rgba(0,0,0,.8) 44%,transparent 82%);
+  filter:saturate(.72);
+}
+:root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {
+  opacity:.68;
+  filter:grayscale(1) sepia(.22) hue-rotate(145deg) saturate(1.45) brightness(.47) contrast(1.25);
+  mask-image:radial-gradient(ellipse 76% 65% at 72% 48%,#000 23%,rgba(0,0,0,.8) 43%,transparent 82%);
+  -webkit-mask-image:radial-gradient(ellipse 76% 65% at 72% 48%,#000 23%,rgba(0,0,0,.8) 43%,transparent 82%);
+}
+@media(max-width:1100px) and (min-width:801px) {
+  .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {inset:11% 23% 35% 6%;opacity:.58}
+  :root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {opacity:.58}
+}
+@media(max-width:800px) {
+  .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {inset:1% 0 auto 0;height:43%;opacity:.32}
+  :root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {opacity:.35}
+}
