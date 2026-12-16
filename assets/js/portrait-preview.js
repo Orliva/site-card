@@ -4,6 +4,13 @@
   const panel = document.getElementById('portrait-preview');
   const layout = document.getElementById('portrait-layout');
   const hero = document.querySelector('.hero');
+  const background = document.getElementById('hero-background');
+  const backgroundControls = document.getElementById('background-preview-controls');
+  const applyBackground = () => {
+    hero.dataset.heroBackground = ['subtle', 'plain', 'gradient', 'mountains'].includes(background.value) ? background.value : 'subtle';
+  };
+  background.addEventListener('change', applyBackground);
+  applyBackground();
   const applyLayout = () => {
     hero.dataset.portraitLayout = ['integrated', 'framed', 'baseline'].includes(layout.value) ? layout.value : 'baseline';
     syncControls();
@@ -19,6 +26,8 @@
   const isIntegrated = () => hero.dataset.portraitLayout === 'integrated';
   function syncControls() {
     const integrated = isIntegrated();
+    backgroundControls.hidden = hero.dataset.portraitLayout !== 'framed';
+    background.disabled = figure.hidden || backgroundControls.hidden;
     position.closest('label').hidden = integrated;
     scale.closest('label').hidden = !integrated;
     horizontal.closest('label').hidden = !integrated;
