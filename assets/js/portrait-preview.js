@@ -2,6 +2,14 @@
 (() => {
   if (new URLSearchParams(location.search).get('preview') !== '1') return;
   const panel = document.getElementById('portrait-preview');
+  const layout = document.getElementById('portrait-layout');
+  const hero = document.querySelector('.hero');
+  const applyLayout = () => {
+    hero.dataset.portraitLayout = ['integrated', 'framed', 'baseline'].includes(layout.value) ? layout.value : 'baseline';
+  };
+  layout.addEventListener('change', applyLayout);
+  layout.value = 'integrated';
+  applyLayout();
   const input = document.getElementById('portrait-file');
   const image = document.getElementById('portrait-image');
   const figure = document.getElementById('hero-portrait');
