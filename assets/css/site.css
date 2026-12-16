@@ -130,3 +130,42 @@ body {font-size:16px;line-height:1.72;font-weight:450;transition:background-colo
  .hero-portrait {justify-self:start;max-width:280px}
  .portrait-preview {grid-template-columns:1fr;gap:14px}
 }
+
+/* v0.2.2 — unified editorial hero. Content, not decorative indices, anchors the portrait. */
+.hero {padding:clamp(38px,5vw,74px) 0 0;display:block}
+.hero .signature {margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.hero-copy {min-width:0;max-width:820px}
+.hero-copy > .micro {display:block;margin:0 0 clamp(18px,2.2vw,34px);letter-spacing:.13em}
+.hero h1 {font-size:clamp(52px,9.2vw,138px);line-height:.98;letter-spacing:-.045em;margin:0 0 clamp(19px,2.4vw,34px)}
+.hero h1 em {line-height:1.09;margin-top:.02em}
+.hero-role {margin:0}
+.hero .roles {font-size:clamp(14px,1.25vw,18px);font-weight:600;line-height:1.55;margin:0;color:var(--ink)}
+.hero-statement {margin:clamp(15px,1.8vw,24px) 0 0;max-width:36ch;font-size:clamp(17px,1.7vw,25px);line-height:1.55;color:var(--muted);letter-spacing:-.015em}
+.hero .actions {margin-top:clamp(18px,2vw,30px);gap:12px 24px}
+.hero .signature:has(.hero-portrait:not([hidden])) {grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.hero .signature:has(.hero-portrait:not([hidden])) h1 {font-size:clamp(52px,8.2vw,124px)}
+.hero-portrait {max-width:500px;justify-self:stretch;width:100%;margin:0;min-width:0}
+.hero-portrait img {aspect-ratio:4/5;max-height:520px;object-fit:cover;object-position:center 35%;width:100%;height:auto;display:block;background:var(--surface)}
+.hero-portrait figcaption {font-size:9px;letter-spacing:.09em;margin:10px 0 0}
+.hero-footnote {display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--line);margin-top:clamp(28px,4vw,56px);padding:19px 0 23px}
+.hero-footnote p {font-size:13px;color:var(--muted);margin:0;max-width:68ch;line-height:1.65}
+.hero-scroll {display:inline-flex;align-items:center;gap:14px;font-size:12px;font-weight:650;white-space:nowrap;min-height:44px;color:var(--accent)}
+.hero-scroll span:last-child {font-size:20px;line-height:1;transition:transform .2s}
+.hero-scroll:hover span:last-child {transform:translateY(3px)}
+.crop-label {display:flex;align-items:center;gap:10px;width:100%}
+.crop-label input {width:auto;flex:1;min-width:80px;accent-color:var(--accent)}
+@media(max-width:900px) {
+ .hero .signature:has(.hero-portrait:not([hidden])) {grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px}
+ .hero .signature:has(.hero-portrait:not([hidden])) h1 {font-size:clamp(43px,8.1vw,78px)}
+ .hero-portrait img {max-height:none}
+}
+@media(max-width:620px) {
+ .hero {padding:34px 0 0}
+ .hero .signature:has(.hero-portrait:not([hidden])) {grid-template-columns:1fr;gap:24px}
+ .hero .signature h1,.hero .signature:has(.hero-portrait:not([hidden])) h1 {font-size:clamp(49px,12.8vw,76px)}
+ .hero-portrait {max-width:100%;justify-self:start}
+ .hero-portrait img {aspect-ratio:4/3;max-height:390px}
+ .hero-footnote {align-items:flex-start;gap:10px;flex-direction:column;padding:18px 0}
+ .hero .actions {gap:10px 18px}
+}
+@media(prefers-reduced-motion:reduce) {.hero-scroll span:last-child {transition:none}}

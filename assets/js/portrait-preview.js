@@ -6,6 +6,8 @@
   const image = document.getElementById('portrait-image');
   const figure = document.getElementById('hero-portrait');
   const clear = document.getElementById('portrait-clear');
+  const position = document.getElementById('portrait-position');
+  position.addEventListener('input', () => { image.style.objectPosition = 'center ' + position.value + '%'; });
   const error = document.getElementById('preview-error');
   let activeURL = null, pendingURL = null, revision = 0;
   panel.hidden = false;
@@ -22,6 +24,9 @@
     image.removeAttribute('src');
     input.value = '';
     clear.disabled = true;
+    position.disabled = true;
+    position.value = '35';
+    image.style.removeProperty('object-position');
     error.hidden = true;
   }
   input.addEventListener('change', () => {
@@ -41,6 +46,7 @@
       image.src = url;
       figure.hidden = false;
       clear.disabled = false;
+      position.disabled = false;
       error.hidden = true;
     };
     probe.onerror = () => {
