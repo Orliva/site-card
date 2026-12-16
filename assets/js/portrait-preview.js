@@ -33,7 +33,7 @@
   scale.addEventListener('input', updateSilhouette);
   horizontal.addEventListener('input', updateSilhouette);
   layout.addEventListener('change', applyLayout);
-  layout.value = 'integrated';
+  layout.value = 'framed';
   applyLayout();
   updateSilhouette();
   position.addEventListener('input', () => { image.style.objectPosition = 'center ' + position.value + '%'; });
