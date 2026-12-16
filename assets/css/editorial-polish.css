@@ -1,0 +1,53 @@
+/* v0.2.7 — restrained refinement of the approved framed layout. */
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) {
+  --mist:rgba(108,140,126,.085);
+  --mist-soft:rgba(108,140,126,.035);
+}
+:root[data-theme="night"] .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) {
+  --mist:rgba(153,208,223,.055);
+  --mist-soft:rgba(153,208,223,.025);
+}
+/* Ambient tonal depth, not a literal landscape; no extra image or network dependency. */
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden]))::before {
+  content:"";position:absolute;inset:8% 3% 9% 20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 63% 39%,var(--mist),transparent 57%),
+    radial-gradient(ellipse at 44% 65%,var(--mist-soft),transparent 62%);
+}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) h1 em {
+  margin-top:-.035em;letter-spacing:-.045em;
+}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .framed-statement {
+  max-width:46ch;
+}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-role {
+  grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr);
+}
+.hero[data-portrait-layout="framed"] .framed-stat span {
+  max-width:none;white-space:pre-line;flex-shrink:0;
+}
+.hero[data-portrait-layout="framed"] .hero-portrait::before {
+  inset:35% -7% -5% 10%;
+}
+.hero[data-portrait-layout="framed"] .editorial-caption[hidden] {
+  letter-spacing:.16em;
+}
+@media(min-width:1101px) {
+  body:has(.hero[data-portrait-layout="framed"] .hero-portrait:not([hidden])) .top,
+  #main:has(.hero[data-portrait-layout="framed"] .hero-portrait:not([hidden])) {width:min(1600px,calc(100% - var(--gutter)*2))}
+  .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .signature {
+    grid-template-columns:minmax(0,1.18fr) minmax(0,.88fr);gap:clamp(32px,5vw,88px);
+  }
+  .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-portrait {margin-right:clamp(24px,2.5vw,42px)}
+}
+@media(min-width:801px) and (max-width:1100px) {
+  .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-role {grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:800px) {
+  .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden]))::before {inset:0 0 25% 0}
+  .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-role {grid-template-columns:minmax(0,1fr) auto;gap:12px}
+  .hero[data-portrait-layout="framed"] .framed-stat {gap:6px}
+}
+@media(max-width:360px) {
+  .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-role {grid-template-columns:minmax(0,1fr)}
+  .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .framed-experience[hidden] {border-left:0;padding-left:0}
+}
