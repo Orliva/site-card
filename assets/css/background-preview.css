@@ -46,3 +46,28 @@
   .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {inset:1% 0 auto 0;height:43%;opacity:.32}
   :root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {opacity:.35}
 }
+
+/* v0.2.7.3 — full-resolution landscape, zero-alpha perimeter. */
+.hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {
+  inset:4% 16% 22% 12%;
+  background-position: center 48%;
+  opacity:.68;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 25%,#000 49%,#000 84%,transparent 100%),linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.32) 12%,#000 29%,#000 58%,rgba(0,0,0,.48) 78%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 25%,#000 49%,#000 84%,transparent 100%),linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.32) 12%,#000 29%,#000 58%,rgba(0,0,0,.48) 78%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+}
+:root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {
+  opacity:.68;
+  filter:grayscale(1) sepia(.22) hue-rotate(145deg) saturate(1.45) brightness(.47) contrast(1.15);
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 25%,#000 49%,#000 84%,transparent 100%),linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.32) 12%,#000 29%,#000 58%,rgba(0,0,0,.48) 78%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 25%,#000 49%,#000 84%,transparent 100%),linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.32) 12%,#000 29%,#000 58%,rgba(0,0,0,.48) 78%,transparent 100%);
+}
+@media(max-width:1100px) and (min-width:801px) {
+  .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {inset:6% 14% 30% 0;opacity:.58}
+  :root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {opacity:.58}
+}
+@media(max-width:800px) {
+  .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {inset:0 0 auto 0;height:43%;opacity:.32}
+  :root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {opacity:.35}
+}
