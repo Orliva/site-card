@@ -6,15 +6,36 @@
   const hero = document.querySelector('.hero');
   const applyLayout = () => {
     hero.dataset.portraitLayout = ['integrated', 'framed', 'baseline'].includes(layout.value) ? layout.value : 'baseline';
+    syncControls();
   };
-  layout.addEventListener('change', applyLayout);
-  layout.value = 'integrated';
-  applyLayout();
   const input = document.getElementById('portrait-file');
   const image = document.getElementById('portrait-image');
   const figure = document.getElementById('hero-portrait');
   const clear = document.getElementById('portrait-clear');
   const position = document.getElementById('portrait-position');
+  const scale = document.getElementById('portrait-scale');
+  const horizontal = document.getElementById('portrait-horizontal');
+  const hint = document.getElementById('portrait-layout-hint');
+  const isIntegrated = () => hero.dataset.portraitLayout === 'integrated';
+  function syncControls() {
+    const integrated = isIntegrated();
+    position.closest('label').hidden = integrated;
+    scale.closest('label').hidden = !integrated;
+    horizontal.closest('label').hidden = !integrated;
+    hint.hidden = !integrated;
+    position.disabled = figure.hidden || integrated;
+    scale.disabled = horizontal.disabled = figure.hidden || !integrated;
+  }
+  function updateSilhouette() {
+    figure.style.setProperty('--silhouette-scale', String(Number(scale.value) / 100));
+    figure.style.setProperty('--silhouette-x', ((Number(horizontal.value) - 50) / 2) + '%');
+  }
+  scale.addEventListener('input', updateSilhouette);
+  horizontal.addEventListener('input', updateSilhouette);
+  layout.addEventListener('change', applyLayout);
+  layout.value = 'integrated';
+  applyLayout();
+  updateSilhouette();
   position.addEventListener('input', () => { image.style.objectPosition = 'center ' + position.value + '%'; });
   const error = document.getElementById('preview-error');
   let activeURL = null, pendingURL = null, revision = 0;
@@ -34,6 +55,10 @@
     clear.disabled = true;
     position.disabled = true;
     position.value = '35';
+    scale.value = '100';
+    horizontal.value = '50';
+    updateSilhouette();
+    syncControls();
     image.style.removeProperty('object-position');
     error.hidden = true;
   }
@@ -54,7 +79,7 @@
       image.src = url;
       figure.hidden = false;
       clear.disabled = false;
-      position.disabled = false;
+      syncControls();
       error.hidden = true;
     };
     probe.onerror = () => {
