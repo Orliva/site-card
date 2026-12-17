@@ -1,0 +1,15 @@
+/* Locally hosted OFL variable fonts. Full upstream TTFs for this design study. */
+@font-face {
+  font-family: Manrope;
+  src: url('../fonts/manrope-variable.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Literata;
+  src: url('../fonts/literata-italic-variable.ttf') format('truetype');
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}

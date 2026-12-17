@@ -1,0 +1,73 @@
+/* v0.2.7.1 — isolated background comparison, framed portrait only. */
+#background-preview-controls {width:100%;display:grid;gap:6px}
+.hero[data-portrait-layout="framed"][data-hero-background="plain"]:has(.hero-portrait:not([hidden]))::before,
+.hero[data-portrait-layout="framed"][data-hero-background="mountains"]:has(.hero-portrait:not([hidden]))::before {content:none}
+.hero[data-portrait-layout="framed"][data-hero-background="gradient"]:has(.hero-portrait:not([hidden])) {
+  --mist:rgba(108,140,126,.29);--mist-soft:rgba(108,140,126,.12);
+}
+:root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="gradient"]:has(.hero-portrait:not([hidden])) {
+  --mist:rgba(153,208,223,.18);--mist-soft:rgba(153,208,223,.075);
+}
+.hero[data-portrait-layout="framed"][data-hero-background="gradient"]:has(.hero-portrait:not([hidden]))::before {
+  inset:0;
+  background:radial-gradient(ellipse 43% 48% at 57% 46%,var(--mist),transparent 100%),radial-gradient(ellipse 39% 32% at 48% 60%,var(--mist-soft),transparent 100%);
+}
+.hero[data-portrait-layout="framed"][data-hero-background="mountains"]:has(.hero-portrait:not([hidden])) .editorial-mountains[hidden] {
+  display:block!important;position:absolute;z-index:-1;pointer-events:none;
+  width:72%;height:62%;top:13%;right:2%;color:#637d70;opacity:.29;overflow:hidden;
+}
+:root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="mountains"]:has(.hero-portrait:not([hidden])) .editorial-mountains[hidden] {color:#a2c4cc;opacity:.30}
+@media(max-width:800px) {
+  .hero[data-portrait-layout="framed"][data-hero-background="mountains"]:has(.hero-portrait:not([hidden])) .editorial-mountains[hidden] {width:100%;height:40%;top:10%;right:0;opacity:.19}
+  :root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="mountains"]:has(.hero-portrait:not([hidden])) .editorial-mountains[hidden] {opacity:.20}
+}
+
+/* v0.2.7.2 — photographic atmospheric background; retained SVG is a control. */
+#background-preview-controls[hidden] {display:none}
+.hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {
+  inset:10% 24% 24% 17%;
+  background:url('../images/misty-ridges.webp') center / cover no-repeat;
+  opacity:.69;
+  mask-image:radial-gradient(ellipse 76% 65% at 72% 48%,#000 25%,rgba(0,0,0,.8) 44%,transparent 82%);
+  -webkit-mask-image:radial-gradient(ellipse 76% 65% at 72% 48%,#000 25%,rgba(0,0,0,.8) 44%,transparent 82%);
+  filter:saturate(.72);
+}
+:root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {
+  opacity:.68;
+  filter:grayscale(1) sepia(.22) hue-rotate(145deg) saturate(1.45) brightness(.47) contrast(1.25);
+  mask-image:radial-gradient(ellipse 76% 65% at 72% 48%,#000 23%,rgba(0,0,0,.8) 43%,transparent 82%);
+  -webkit-mask-image:radial-gradient(ellipse 76% 65% at 72% 48%,#000 23%,rgba(0,0,0,.8) 43%,transparent 82%);
+}
+@media(max-width:1100px) and (min-width:801px) {
+  .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {inset:11% 23% 35% 6%;opacity:.58}
+  :root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {opacity:.58}
+}
+@media(max-width:800px) {
+  .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {inset:1% 0 auto 0;height:43%;opacity:.32}
+  :root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {opacity:.35}
+}
+
+/* v0.2.7.3 — full-resolution landscape, zero-alpha perimeter. */
+.hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {
+  inset:4% 16% 22% 12%;
+  background-position: center 48%;
+  opacity:.68;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 25%,#000 49%,#000 84%,transparent 100%),linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.32) 12%,#000 29%,#000 58%,rgba(0,0,0,.48) 78%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 25%,#000 49%,#000 84%,transparent 100%),linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.32) 12%,#000 29%,#000 58%,rgba(0,0,0,.48) 78%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+}
+:root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {
+  opacity:.68;
+  filter:grayscale(1) sepia(.22) hue-rotate(145deg) saturate(1.45) brightness(.47) contrast(1.15);
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 25%,#000 49%,#000 84%,transparent 100%),linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.32) 12%,#000 29%,#000 58%,rgba(0,0,0,.48) 78%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 25%,#000 49%,#000 84%,transparent 100%),linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.32) 12%,#000 29%,#000 58%,rgba(0,0,0,.48) 78%,transparent 100%);
+}
+@media(max-width:1100px) and (min-width:801px) {
+  .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {inset:6% 14% 30% 0;opacity:.58}
+  :root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {opacity:.58}
+}
+@media(max-width:800px) {
+  .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {inset:0 0 auto 0;height:43%;opacity:.32}
+  :root[data-theme="night"] .hero[data-portrait-layout="framed"][data-hero-background="atmospheric"]:has(.hero-portrait:not([hidden]))::before {opacity:.35}
+}

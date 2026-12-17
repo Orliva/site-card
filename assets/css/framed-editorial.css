@@ -1,0 +1,77 @@
+/* v0.2.6 — Framed Editorial. Opaque portrait, no silhouette processing. */
+body:has(.hero[data-portrait-layout="framed"] .hero-portrait:not([hidden])) {
+  --gutter:clamp(24px,5.2vw,100px);
+  --framed-header:clamp(76px,9.2svh,104px);
+}
+body:has(.hero[data-portrait-layout="framed"] .hero-portrait:not([hidden])) .top {min-height:var(--framed-header)}
+body:has(.hero[data-portrait-layout="framed"] .hero-portrait:not([hidden])) .brand {font-size:clamp(10px,1vw,15px);letter-spacing:.14em;gap:clamp(14px,1.6vw,24px)}
+body:has(.hero[data-portrait-layout="framed"] .hero-portrait:not([hidden])) .mark svg {width:clamp(45px,4.6vw,69px);height:auto}
+body:has(.hero[data-portrait-layout="framed"] .hero-portrait:not([hidden])) .nav {font-size:clamp(13px,1.12vw,17px)}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) {
+  --frame-h:calc(100svh - var(--framed-header));
+  --frame-plane:#bac8c0;
+  position:relative;isolation:isolate;min-height:var(--frame-h);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(28px,4.7svh,54px) 0 clamp(40px,6.3svh,72px);
+}
+:root[data-theme="night"] .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) {--frame-plane:#505d5f}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .signature {
+  grid-template-columns:minmax(0,1.2fr) minmax(0,.83fr);gap:clamp(30px,6.5vw,105px);align-items:center;isolation:isolate;
+}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-copy {padding:0;max-width:none}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-copy > .micro {font-size:clamp(10px,1vw,15px);letter-spacing:.17em;margin-bottom:clamp(20px,4svh,44px)}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-copy > .micro::before {content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:currentColor;margin-right:.8em;vertical-align:.12em}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) h1 {font-size:clamp(54px,min(10.1vw,15svh),160px);line-height:.91;letter-spacing:-.055em;margin-bottom:clamp(17px,2.6svh,30px)}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) h1 em {font-size:.98em;line-height:1.02;letter-spacing:-.055em}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-statement {display:none}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .framed-statement[hidden] {display:block!important;order:1;margin:0;color:var(--muted);font-size:clamp(16px,min(1.58vw,2.65svh),25px);line-height:1.46;max-width:47ch}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-role {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr);gap:clamp(14px,2.5vw,38px);margin-top:clamp(20px,3.6svh,40px);padding-top:clamp(14px,2.2svh,26px)}
+.hero[data-portrait-layout="framed"] .portrait-role-label {font-size:clamp(9px,.8vw,12px);letter-spacing:.15em}
+.hero[data-portrait-layout="framed"] .roles {font-size:clamp(14px,min(1.37vw,2.35svh),22px);font-weight:550;line-height:1.48}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .framed-experience[hidden] {display:flex!important;flex-direction:column;justify-content:center;border-left:1px solid var(--line);padding-left:clamp(15px,3vw,44px);gap:3px}
+.framed-stat {display:flex;align-items:center;gap:10px;line-height:1.1}
+.framed-stat strong {font-family:var(--serif);font-style:italic;color:var(--accent);font-weight:400;font-size:clamp(58px,min(7vw,10.8svh),110px);line-height:.95}
+.framed-stat span {font-size:clamp(13px,1.35vw,19px);color:var(--muted);max-width:4ch;line-height:1.25}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .actions {margin-top:clamp(20px,3.5svh,40px);gap:clamp(15px,2.6vw,40px)}
+.hero[data-portrait-layout="framed"] .cta {min-height:clamp(44px,5.9svh,62px);padding:10px clamp(18px,2.2vw,34px);font-size:clamp(14px,min(1.25vw,2.1svh),19px);font-weight:600}
+.hero[data-portrait-layout="framed"] .plain {font-size:clamp(14px,min(1.18vw,2.1svh),18px);font-weight:550}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-portrait {width:min(calc(100% - 24px),calc((var(--frame-h) - clamp(115px,15svh,180px)) * .735));max-width:560px;margin:40px clamp(18px,2vw,30px) 24px 0;justify-self:end;position:relative;isolation:isolate}
+.hero[data-portrait-layout="framed"] .hero-portrait::before {inset:35% -9% -6% 10%;background:var(--frame-plane)}
+.hero[data-portrait-layout="framed"] .hero-portrait img {aspect-ratio: .735;object-fit:cover;object-position:center 35%;width:100%;height:auto;max-height:none}
+.hero[data-portrait-layout="framed"] .editorial-caption[hidden] {display:block!important;position:absolute;top:auto;bottom:calc(100% + 24px);right:0;width:max-content;max-width:115%;font-size:clamp(9px,.85vw,13px);letter-spacing:.13em;line-height:1.5;text-align:right;text-transform:uppercase;color:var(--ink)}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-footnote {display:none}
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden]))::after {content:"";position:absolute;bottom:clamp(18px,3svh,36px);left:0;right:0;height:1px;background:var(--line);pointer-events:none}
+@media (min-width:801px) and (max-width:1100px) {
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .signature {gap:30px;grid-template-columns:minmax(0,1.12fr) minmax(0,.85fr)}
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) h1 {font-size:clamp(62px,9.3vw,102px)}
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-role {grid-template-columns:minmax(0,1fr) auto;gap:12px}
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .framed-experience[hidden] {padding-left:12px}
+ .framed-stat {gap:5px}.framed-stat strong {font-size:58px}
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .actions {gap:8px 18px}
+}
+@media(max-width:800px) {
+ body:has(.hero[data-portrait-layout="framed"] .hero-portrait:not([hidden])) .mark svg {width:40px}
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) {min-height:0;padding:34px 0 44px}
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .signature {grid-template-columns:minmax(0,1fr);gap:28px}
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) h1 {font-size:clamp(54px,13.6vw,100px)}
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-portrait {width:min(90%,420px);justify-self:center;margin:26px 0 24px}
+ .hero[data-portrait-layout="framed"] .editorial-caption[hidden] {bottom:calc(100% + 12px);max-width:100%;font-size:10px}
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .framed-experience[hidden] {padding-left:15px}
+ .framed-stat strong {font-size:60px}
+}
+/* Align hero to the header grid, reserve room for the caption and offset panel. */
+.hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) {align-items:stretch}
+@media(min-width:1101px) {
+ body:has(.hero[data-portrait-layout="framed"] .hero-portrait:not([hidden])) .top,
+ #main:has(.hero[data-portrait-layout="framed"] .hero-portrait:not([hidden])) {width:min(1760px,calc(100% - var(--gutter)*2))}
+ #main:has(.hero[data-portrait-layout="framed"] .hero-portrait:not([hidden])) > :not(.hero) {max-width:1440px;margin-inline:auto}
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-portrait {width:min(calc(100% - 40px),calc((var(--frame-h) - clamp(180px,19svh,215px)) * .735));max-width:590px}
+}
+@media(min-width:801px) and (max-height:850px) {
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) {padding-top:22px;padding-bottom:36px}
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-copy > .micro {margin-bottom:20px}
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) h1 {font-size:clamp(54px,min(9.7vw,14svh),145px);margin-bottom:18px}
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-role {margin-top:20px;padding-top:14px}
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .actions {margin-top:20px}
+ .hero[data-portrait-layout="framed"]:has(.hero-portrait:not([hidden])) .hero-portrait {margin-top:32px;margin-bottom:24px}
+}
